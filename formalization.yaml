@@ -26,7 +26,7 @@ classification:
 sources:
 - title: 'On a clique-building game of Erdős'
   authors:
-  - Arash Malekshahian
+  - Alexandru Malekshahian
   - Sam Spiro
   type: paper
   relationship: formalizes
@@ -109,5 +109,5 @@ alignment:
 acknowledgements: >-
   This research was supported by the Israel Science Foundation within the MAPATZ program
   (Grant No. 399/23). We also thank Mathlib, Lean 4, Google DeepMind Formal Conjectures,
-  erdosproblems.com, Arash Malekshahian and Sam Spiro, and the authors of lean4lean, nanoda_rs,
+  erdosproblems.com, Alexandru Malekshahian and Sam Spiro, and the authors of lean4lean, nanoda_rs,
   con-leche, and con-ron.
