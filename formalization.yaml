@@ -1,0 +1,113 @@
+version: v0.4
+project:
+  name: 'Erdős Problem 778: Degree / Star-Building Game Variants'
+  description: >-
+    An unconditional, sorry-free, custom-axiom-free, and native_decide-free Lean 4 formalization
+    proving both degree-game (star-building game) theorems of Erdős Problem 778 in
+    google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/778.lean):
+    Erdos778.erdos_778.variants.star_succ (if Alice wins the degree game Star(n) on K_n for n >= 3,
+    then Bob wins Star(n + 1) and Star(n + 2)) and Erdos778.erdos_778.variants.star_density (the set
+    of n for which Bob wins Star(n) has lower asymptotic density at least 2/3), formalizing Section 3
+    (Propositions 9 and 10 and Theorem 2) of Malekshahian and Spiro (arXiv:2410.18304).
+  authors:
+  - Tyler Wildberger
+  - Anugya Sood
+  license: Apache-2.0
+  responsible_maintainers:
+  - Tyler Wildberger
+  - Anugya Sood
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - '05C57'
+  - '91A46'
+  - '68V20'
+sources:
+- title: 'On a clique-building game of Erdős'
+  authors:
+  - Arash Malekshahian
+  - Sam Spiro
+  type: paper
+  relationship: formalizes
+  id: https://arxiv.org/abs/2410.18304
+  location: https://arxiv.org/abs/2410.18304
+  note: >-
+    Formalizes Section 3 (The star-building game), proving Proposition 9 (Star(n) -> Bob wins
+    Star(n+1) for n >= 3), Proposition 10 (Star(n) -> Bob wins Star(n+2) for n >= 3 via involution
+    pairings from opening configurations S_3 and S_4), and Theorem 2 (lower density >= 2/3), while
+    resolving strict turn-alternation sub-board exhaustion without turn-skipping via Nash
+    monotonicity on FirstWins.
+- title: 'Formal Conjectures: FormalConjectures/ErdosProblems/778.lean'
+  authors:
+  - The Formal Conjectures Authors
+  type: web
+  relationship: formalizes
+  location: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/778.lean
+  note: >-
+    Verbatim definitions of Set.partialDensity, Set.lowerDensity, Erdos778.boardEdges,
+    Erdos778.FirstWins, Erdos778.BiasedFirstWins, Erdos778.graphOf, Erdos778.AliceWinsStar,
+    Erdos778.erdos_778.variants.star_succ, and Erdos778.erdos_778.variants.star_density.
+- title: 'Erdős Problem #778'
+  authors:
+  - Thomas F. Bloom
+  - Richard K. Guy
+  - Paul Erdős
+  type: web
+  relationship: background
+  id: https://www.erdosproblems.com/778
+  location: https://www.erdosproblems.com/778
+  note: >-
+    Problem page tracking Erdős's clique-building and degree/star-building games on K_n
+    (originally posed in R. K. Guy, Amer. Math. Monthly 90 (1983), 118-120).
+related_formalizations: []
+status:
+  scope: >-
+    Complete unconditional proofs of both Erdos778.erdos_778.variants.star_succ and
+    Erdos778.erdos_778.variants.star_density with exact stock-Mathlib statement alignment, zero
+    sorrys, zero custom axioms, and zero native_decide compiler-trust axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini 3 Pro
+    - Claude Opus 5.5
+    - GPT-6.2
+    - Kimi K3.1 Pro
+    framework: Google Antigravity + mumo deliberation
+    tool_setup: >-
+      Global de-collision across google-deepmind/formal-conjectures and public Lean repositories,
+      multi-model mathematical blueprint review via mumo, Lean 4 proof formalization, and six-kernel
+      independent proof verification via lake comparator --paranoid (leanchecker,
+      leanchecker-paranoid, lean4lean, nanoda_bin, con-leche, con-ron).
+fidelity:
+  divergences: []
+review:
+  status: Co-author reviewed and verified across all six bundled Lean 4.36.0 proof kernels.
+  reviewers:
+  - Tyler Wildberger
+  - Anugya Sood (Hebrew University of Jerusalem)
+alignment:
+  namespace: Erdos778
+  statements:
+  - source: 'Malekshahian & Spiro (arXiv:2410.18304), Section 3, Propositions 9 and 10'
+    lean: Erdos778.erdos_778.variants.star_succ
+    module: Solution
+    status: proved
+    note: Verbatim definition of Erdos778.AliceWinsStar and statement matching FormalConjectures/ErdosProblems/778.lean.
+  - source: 'Malekshahian & Spiro (arXiv:2410.18304), Section 3, Theorem 2'
+    lean: Erdos778.erdos_778.variants.star_density
+    module: Solution
+    status: proved
+    note: Verbatim definitions of Set.partialDensity, Set.lowerDensity, and Erdos778.AliceWinsStar matching FormalConjectures/ErdosProblems/778.lean.
+acknowledgements: >-
+  This research was supported by the Israel Science Foundation within the MAPATZ program
+  (Grant No. 399/23). We also thank Mathlib, Lean 4, Google DeepMind Formal Conjectures,
+  erdosproblems.com, Arash Malekshahian and Sam Spiro, and the authors of lean4lean, nanoda_rs,
+  con-leche, and con-ron.
